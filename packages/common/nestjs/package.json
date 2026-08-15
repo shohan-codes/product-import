@@ -1,0 +1,93 @@
+{
+  "name": "@workspace/nestjs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "test": "vitest run",
+    "dev": "tsc --watch --preserveWatchOutput"
+  },
+  "exports": {
+    "./auth": {
+      "types": "./src/auth/index.ts",
+      "default": "./dist/auth/index.js"
+    },
+    "./decorators": {
+      "types": "./src/decorators/index.ts",
+      "default": "./dist/decorators/index.js"
+    },
+    "./filters": {
+      "types": "./src/filters/index.ts",
+      "default": "./dist/filters/index.js"
+    },
+    "./guards": {
+      "types": "./src/guards/index.ts",
+      "default": "./dist/guards/index.js"
+    },
+    "./http": {
+      "types": "./src/http/index.ts",
+      "default": "./dist/http/index.js"
+    },
+    "./interceptors": {
+      "types": "./src/interceptors/index.ts",
+      "default": "./dist/interceptors/index.js"
+    },
+    "./middleware": {
+      "types": "./src/middleware/index.ts",
+      "default": "./dist/middleware/index.js"
+    },
+    "./openapi": {
+      "types": "./src/openapi/index.ts",
+      "default": "./dist/openapi/index.js"
+    },
+    "./pipes": {
+      "types": "./src/pipes/index.ts",
+      "default": "./dist/pipes/index.js"
+    },
+    "./security": {
+      "types": "./src/security/index.ts",
+      "default": "./dist/security/index.js"
+    },
+    "./types": {
+      "types": "./src/types/index.ts",
+      "default": "./dist/types/index.js"
+    },
+    "./utils": {
+      "types": "./src/utils/index.ts",
+      "default": "./dist/utils/index.js"
+    },
+    "./prisma": {
+      "types": "./src/prisma/index.ts",
+      "default": "./dist/prisma/index.js"
+    },
+    "./prisma/testing": {
+      "types": "./src/prisma/testing.ts",
+      "default": "./dist/prisma/testing.js"
+    },
+    "./media": {
+      "types": "./src/media/index.ts",
+      "default": "./dist/media/index.js"
+    }
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.1",
+    "@nestjs/core": "^11.0.1",
+    "@nestjs/jwt": "^11.0.2",
+    "@nestjs/swagger": "^11.2.3",
+    "class-validator": "^0.14.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "@workspace/typescript-config": "workspace:*",
+    "prettier": "^3.8.3",
+    "typescript": "catalog:",
+    "vitest": "^4.1.9",
+    "vitest-mock-extended": "^4.0.0"
+  }
+}

@@ -1,0 +1,1 @@
+export const AUTH_ALLOWED_ROLES = Symbol("AUTH_ALLOWED_ROLES")

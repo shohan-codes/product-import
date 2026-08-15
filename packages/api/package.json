@@ -1,0 +1,39 @@
+{
+  "name": "@workspace/api",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/modules/index.d.ts",
+      "import": "./dist/modules/index.js",
+      "default": "./dist/modules/index.js"
+    },
+    "./fetcher": {
+      "types": "./dist/fetcher.d.ts",
+      "import": "./dist/fetcher.js",
+      "default": "./dist/fetcher.js"
+    }
+  },
+  "scripts": {
+    "generate": "bash scripts/generate.sh",
+    "build": "pnpm run generate && tsdown && node scripts/verify-build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "format": "prettier --write \"{src,scripts}/**/*.ts\"",
+    "dev": "tsdown --watch"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "catalog:"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "catalog:",
+    "@types/node": "^26.1.1",
+    "orval": "^8.19.0",
+    "prettier": "^3.8.3",
+    "ts-morph": "^28.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "catalog:",
+    "tsdown": "^0.22.14"
+  }
+}
